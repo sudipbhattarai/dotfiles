@@ -1,0 +1,22 @@
+#!/bin/bash
+# -*- coding: utf-8 -*-
+# vim: ai ts=4 sts=4 et sw=4 ft=sh
+# author : sudip
+# date   : 11/28/2024 18:16 ET
+
+cd ~/dotfiles/
+pwd
+rsync -avP \
+    --exclude=bash/bash_session/ \
+    --exclude=bash/bash_history \
+    --exclude=bash/bash_profile_local \
+    --exclude=bash/bashrc_local \
+    --exclude=nvim/undo/ \
+    --exclude=iterm2/ \
+    --exclude=python/ \
+    --exclude=vscode/ \
+    --exclude=zsh/oh-my-zsh/cache/ \
+    --exclude=zsh/oh-my-zsh/log/ \
+    --exclude=*.git/ \
+    ./ \
+    ifarm:~/dotfiles/

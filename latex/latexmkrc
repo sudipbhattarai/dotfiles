@@ -1,0 +1,35 @@
+# latexmkrc configuration for outputting auxiliary files to build-tex directory
+
+# Directory for auxiliary files
+$out_dir = 'build-tex';
+$aux_dir = $out_dir;
+
+# Ensure the auxiliary files directory exists
+unless (-d $out_dir) {
+    mkdir $out_dir or die "Could not create directory $out_dir: $!";
+}
+
+# Ensure PDF output mode and keep final PDF in the project root
+$pdf_mode = 1;
+$pdf_output = '';  # Leave the final PDF in the root directory
+
+# Define files to be treated as auxiliary and stored in build-tex
+push @generated_exts, qw(aux log fls fdb_latexmk synctex.gz bbl blg toc out lof lot nav snm vrb);
+
+# Move auxiliary files to $aux_dir
+sub move_aux_files {
+    foreach my $ext (@generated_exts) {
+        my $file = "$root.$ext";
+        if (-e $file) {
+            rename $file, "$aux_dir/$file";
+        }
+    }
+}
+push @end_hook, \&move_aux_files;
+
+# Ensure that all non-PDF, non-TEX files are placed in $aux_dir
+sub update_out_dir {
+    my ($rule, $source, $dest, $needs_making, $was_made) = @_;
+    return if $source =~ /\.(pdf|tex)$/i;
+    return "$aux_dir/$dest";
+}

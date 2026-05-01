@@ -1,0 +1,83 @@
+" Leader key
+let mapleader = " "
+
+" General settings
+set expandtab           " Use spaces instead of tabs
+set tabstop=4           " Number of spaces for a tab
+set shiftwidth=4        " Number of spaces for autoindents
+set autoindent          " Maintain indent of current line
+set smartindent         " Enable smart indenting
+set number              " Show line numbers
+set relativenumber      " Show relative line numbers
+set termguicolors       " Enable true color support
+set background=dark     " Use a dark background
+set signcolumn=yes      " Always show sign column
+set clipboard=unnamedplus " Use system clipboard
+set undofile            " Enable persistent undo
+set undodir=~/dotfiles/nvim/undo/ " Directory for undo files
+
+" Search settings
+set ignorecase          " Ignore case in search patterns
+set smartcase           " Override ignorecase if search pattern contains uppercase
+
+" Backspace behavior
+set backspace=indent,eol,start " Allow backspacing over everything in insert mode
+
+" Syntax highlighting
+syntax on               " Enable syntax highlighting
+
+" Netrw settings
+let g:netrw_liststyle=3 " Tree view for netrw file explorer
+
+" Key mappings
+" Save and quit
+nnoremap <Leader>w :w<CR>         " Save file
+nnoremap <Leader>q :q<CR>         " Quit
+nnoremap <Leader>x :wq<CR>        " Save and quit
+nnoremap <Leader>W :wa<CR>        " Save all files
+nnoremap <Leader>Q :q!<CR>        " Force quit
+nnoremap <Leader>X :wqa<CR>       " Save and quit all
+
+" Navigation
+nnoremap H ^
+nnoremap L $
+
+" Window management
+nnoremap <Leader>h <C-w>h
+nnoremap <Leader>j <C-w>j
+nnoremap <Leader>k <C-w>k
+nnoremap <Leader>l <C-w>l
+nnoremap <Leader>H <C-w>5<
+nnoremap <Leader>L <C-w>5>
+nnoremap <Leader>+ <C-w>5+
+nnoremap <Leader>- <C-w>5-
+nnoremap <Leader>= <C-w>=
+
+" Buffer navigation
+nnoremap <Leader>bn :bnext<CR>
+nnoremap <Leader>bp :bprevious<CR>
+nnoremap <Leader>bd :bdelete<CR>
+
+" Clipboard
+nnoremap <Leader>y "+y
+vnoremap <Leader>y "+y
+nnoremap <Leader>p "+p
+vnoremap <Leader>p "+p
+
+" Tabs
+nnoremap <Leader>tn :tabnew<CR>
+nnoremap <Leader>tc :tabclose<CR>
+nnoremap <Leader>to :tabonly<CR>
+
+" Visual mode indenting
+vnoremap < <gv
+vnoremap > >gv
+
+" Escape insert mode
+inoremap jk <Esc>
+" Set cursor shape based on mode
+if has('termguicolors') || has('nvim')
+    let &t_SI = "\e[6 q"    " Insert mode: vertical bar (line)
+    let &t_EI = "\e[2 q"    " Normal mode: block cursor
+    let &t_SR = "\e[4 q"    " Replace mode: underline
+endif

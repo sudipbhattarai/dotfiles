@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+# vim: ai ts=4 sts=4 et sw=4 ft=sh
+
+# some more ls aliases
+alias ls='lsd --color=auto'
+alias ll='ls -alFh'
+alias la='ls -A'
+alias l='ls -lh'
+alias ld='ls -d -- */'
+alias grep='grep --color=auto'
+alias fgrep='fgrep --color=auto'
+alias egrep='egrep --color=auto'
+
+## Personal aliases
+# Servers alias
+alias daq3="ssh -Y daq@daq3.physics.isu.edu"
+alias daq4="ssh -Y daq@daq4.physics.isu.edu"
+alias daq5="ssh -Y daq@daq3.physics.isu.edu"
+alias rocdaq3="ssh -Y root@rocdaq3.physics.isu.edu"
+alias rocdaq4="ssh -Y root@rocdaq4.physics.isu.edu"
+alias rocdaq5="ssh -Y root@rocdaq5.physics.isu.edu"
+alias pi="ssh -Y pi@134.50.103.94"
+alias minerve="ssh -Y bhatsudi@minerve.cose.isu.edu"
+alias thorshammer="ssh -Y bhatsudi@thorshammer.rdc.isu.edu"
+alias ragnarok="ssh -Y bhatsudi@ragnarok.cose.isu.edu"
+alias ifarm="ssh -XY ifarm"
+
+# Local directories aliases
+alias remoll="cd ~/moller/software/remoll-zone/remoll/"
+alias qsim="cd ~/moller/software/qsim-zone/qsim-moller/"
+alias analysis="cd ~/moller/analysis/"
+alias moller="cd ~/moller/"
+alias ..="cd ../"
+alias ...="cd ../../"
+alias ....="cd ../../../"
+alias ....="cd ../../../../"
+
+# Local applications aliases
+alias root="root -l --web"
+alias reroot="/Users/sudip/research/moller/software/remoll-zone/remoll/build/reroot -l --web"
+alias ql="qlmanage -p"
+alias vi="nvim"
+alias vif='nvim $(fzf)'
+alias codef='code $(fzf)'
+alias rootf='root $(fzf)'
+alias openf='open $(fzf)'
+alias diff='diff --color=auto -y' # colorful, side-by-side
+alias cl='clear'
+alias cp="cp -a"
+alias duse='du -h --max-depth=1'
+alias squeue='squeue -u sudip'
+alias nsqueue='echo Running :: $(squeue --user $(whoami) | awk '\''{print $5}'\'' | grep R | wc -l)  Pending :: $(squeue --user $(whoami) | awk '\''{print $5}'\''| grep PD | wc -l)'
+
+alias useG4v10="source /opt/geant4/geant4-v10.6.3-install/bin/geant4.sh"
+alias useG4v11="source /opt/geant4/geant4-v11.0.2-install/bin/geant4.sh"
+alias useG4v11.2.2="source /opt/geant4/Geant4-11.2.2-Darwin/bin/geant4.sh"
+alias useG4v11.2.2="source /opt/geant4/Geant4-11.2.1-Darwin/bin/geant4.sh"
+alias gdmlview="~/programs/gdmlview/build/gdmlview -g"
+alias qsimifarm="code --remote ssh-remote+ifarm /work/halla/moller12gev/sudip/qsim/qsim-showermax/"
+alias cosmicdaq3="code --remote ssh-remote+daq3 /home/daq/work_my/"
+alias nproc="sysctl -n hw.physicalcpu"
+alias src="source ~/.bash_profile"

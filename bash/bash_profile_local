@@ -1,0 +1,68 @@
+#!/usr/bin/env bash
+# vim: ai ts=4 sts=4 et sw=4 ft=sh
+
+eval "$(/opt/homebrew/bin/brew shellenv)"
+
+#Add path for qt5
+export PATH="/opt/homebrew/opt/qt@5/bin:$PATH"
+export LDFLAGS="-L/opt/homebrew/opt/qt@5/lib"
+export CPPFLAGS="-I/opt/homebrew/opt/qt@5/include"
+export PKG_CONFIG_PATH="/opt/homebrew/opt/qt@5/lib/pkgconfig"
+
+# Setting PATH for Python 3.10
+# The original version is saved in .bash_profile.pysave
+PATH="/Library/Frameworks/Python.framework/Versions/3.10/bin:${PATH}"
+export PATH
+
+# iTerm2
+test -e ~/.iterm2_shell_integration.bash && source ~/.iterm2_shell_integration.bash || true
+
+#Dont show any warnings (like zsh is the default shell)
+export BASH_SILENCE_DEPRECATION_WARNING=1
+
+#Bash configurations
+if [ -f ~/dotfiles/bash/bashrc_local ]; then
+    source ~/dotfiles/bash/bashrc_local
+fi
+# Alias files
+if [ -f ~/dotfiles/bash/bash_alias ]; then
+    source ~/dotfiles/bash/bash_alias
+fi
+
+# Setting PATH for Python 3.9
+# The original version is saved in .bash_profile.pysave
+PATH="/Library/Frameworks/Python.framework/Versions/3.9/bin:${PATH}"
+export PATH
+
+# >>> conda initialize >>>
+# !! Contents within this block are managed by 'conda init' !!
+__conda_setup="$('/Applications/anaconda3/bin/conda' 'shell.bash' 'hook' 2>/dev/null)"
+if [ $? -eq 0 ]; then
+    eval "$__conda_setup"
+else
+    if [ -f "/Applications/anaconda3/etc/profile.d/conda.sh" ]; then
+        . "/Applications/anaconda3/etc/profile.d/conda.sh"
+    else
+        export PATH="/Applications/anaconda3/bin:$PATH"
+    fi
+fi
+unset __conda_setup
+# <<< conda initialize <<<
+
+# Conda argument tab autocomplete
+eval "$(register-python-argcomplete conda)"
+
+# Conda deactive (change as per requirement)
+conda activate moller
+
+# Add tab completion for many Bash commands
+if type brew &>/dev/null; then
+    HOMEBREW_PREFIX="$(brew --prefix)"
+    if [[ -r "${HOMEBREW_PREFIX}/etc/profile.d/bash_completion.sh" ]]; then
+        source "${HOMEBREW_PREFIX}/etc/profile.d/bash_completion.sh"
+    else
+        for COMPLETION in "${HOMEBREW_PREFIX}/etc/bash_completion.d/"*; do
+            [[ -r "${COMPLETION}" ]] && source "${COMPLETION}"
+        done
+    fi
+fi

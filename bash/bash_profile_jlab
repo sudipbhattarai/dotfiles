@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# vim: ai ts=4 sts=4 et sw=4 ft=sh
+
+#Bash configurations
+if [ -f ~/dotfiles/bash/bashrc_jlab ]; then
+    source ~/dotfiles/bash/bashrc_jlab
+fi
+
+# Alias files
+if [ -f ~/dotfiles/bash/bash_alias ]; then
+    source ~/dotfiles/bash/bash_alias
+fi

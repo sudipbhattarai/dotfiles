@@ -1,0 +1,8 @@
+.DS_Store
+.git/
+bash/bash_session/
+bash/bash_history
+python/
+tmux/plugins/
+vscode/
+zsh/oh-my-zsh/

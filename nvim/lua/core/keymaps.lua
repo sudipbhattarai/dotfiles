@@ -15,9 +15,9 @@ keymap("i", "jk", "<Esc>", { noremap = true, silent = true, desc = "Exit insert 
 keymap("i", "kj", "<Esc>", { noremap = true, silent = true, desc = "Exit insert mode with kj" })
 keymap("i", "<Esc>", "<Esc>", { noremap = true, silent = true, desc = "Exit insert mode with Esc" })
 keymap("n", "<Esc>", function()
-    if vim.v.hlsearch == 1 then
-        vim.cmd("nohlsearch")
-    end
+	if vim.v.hlsearch == 1 then
+		vim.cmd("nohlsearch")
+	end
 end, { noremap = true, silent = true, desc = "Clear search highlights when needed" })
 
 -- Window management
@@ -62,9 +62,27 @@ keymap("n", "<leader>z", "za", { desc = "Toggle fold at cursor" })
 
 -- Run push script
 vim.keymap.set("n", "<Leader>ps", function()
-    if vim.fn.filereadable("./push") == 1 then
-        vim.cmd("!./push")
-    else
-        print("Error: ./push not found!")
-    end
+	if vim.fn.filereadable("./push") == 1 then
+		vim.cmd("!./push")
+	else
+		print("Error: ./push not found!")
+	end
 end, { noremap = true, silent = true, desc = "Run ./push script if exists" })
+
+-- Smart Runner for ROOT (.C) and Python (.py)
+function RunROOTMacro()
+	local file = vim.fn.expand("%:p")
+
+	-- Check if floaterm exists
+	local buf = vim.fn.bufnr("rootterm")
+
+	if buf == -1 then
+		vim.cmd("FloatermNew --name=rootterm --autoclose=2 root -l")
+	else
+		vim.cmd("FloatermShow rootterm")
+	end
+
+	vim.cmd("FloatermSend --name=rootterm .x " .. file)
+end
+
+vim.keymap.set("n", "<leader>rr", RunROOTMacro, { desc = "Run ROOT macro" })
